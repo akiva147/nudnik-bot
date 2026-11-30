@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# One-time machine setup for nudnik-bot (WSL now, Oracle VM later).
+# Idempotent: safe to run again; each step skips what is already there.
+set -euo pipefail
+
+# 1. System packages (need sudo: they go to /usr/bin for every user)
+sudo apt update
+sudo apt install -y curl unzip jq git tmux gh
+
+# 2. Claude Code (user install in ~/.local/bin)
+command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
+grep -q '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+
+# 3. Bun (needed by the Telegram plugin; installer adds itself to PATH)
+command -v bun >/dev/null || curl -fsSL https://bun.sh/install | bash
+
+echo "Done. Next: 'source ~/.bashrc', then 'claude' once to log in."

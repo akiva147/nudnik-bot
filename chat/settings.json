@@ -1,0 +1,34 @@
+{
+  "enabledPlugins": {
+    "telegram@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "Read(~/nudnik-bot/**)",
+      "Read(~/.claude/channels/telegram/inbox/**)",
+      "Edit(~/nudnik-bot/tasks/**)",
+      "Write(~/nudnik-bot/tasks/**)",
+      "Edit(~/nudnik-bot/schedule/**)",
+      "Write(~/nudnik-bot/schedule/**)",
+      "Edit(~/nudnik-bot/reminders/**)",
+      "Write(~/nudnik-bot/reminders/**)",
+      "mcp__plugin_telegram_telegram__reply",
+      "mcp__plugin_telegram_telegram__react",
+      "mcp__plugin_telegram_telegram__edit_message"
+    ],
+    "deny": [
+      "Bash",
+      "Task",
+      "Agent",
+      "Read(~/nudnik-bot/.env)",
+      "Read(~/.claude/**/.env)",
+      "Read(~/.claude/.credentials.json)",
+      "CronCreate",
+      "CronDelete"
+    ],
+    "ask": [
+      "WebSearch",
+      "WebFetch"
+    ]
+  }
+}

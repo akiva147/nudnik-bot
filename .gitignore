@@ -1,0 +1,10 @@
+.env
+
+# private data the bot writes (never committed)
+tasks/
+schedule/
+briefing/
+state/
+TASKS.md
+reminders/
+reference/

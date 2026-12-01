@@ -39,7 +39,10 @@ Today is $d, now $(date +%H:%M) ($TZ_NAME)." || fail "the morning briefing faile
   due)   # every minute: send due reminders straight to Telegram, no AI.
          # reminders/scheduled.tsv lines: "YYYY-MM-DD HH:MM<TAB>text". Sent ones move to reminders/done.tsv;
          # a line that fails to send (or isn't due yet) is kept for the next minute.
-    f=reminders/scheduled.tsv; [ -s $f ] || exit 0
+    f=reminders/scheduled.tsv; w=reminders/.due-work
+    [ -f $w ] && { cat $w >> $f; rm $w; }   # a run that crashed mid-loop: put its lines back
+    [ -s $f ] || exit 0
+    mv $f $w   # claim the file: new reminders from the chat now go to a fresh $f
     now=$(date '+%F %H:%M'); keep=$(mktemp); msg=$(mktemp)
     re='^([0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2})[[:space:]]+(.*[^[:space:]])[[:space:]]*$'
     while IFS= read -r line || [ -n "$line" ]; do
@@ -49,8 +52,8 @@ Today is $d, now $(date +%H:%M) ($TZ_NAME)." || fail "the morning briefing faile
         if send "$msg"; then printf '%s\t%s\t%s\n' "$when" "$text" "sent $now" >> reminders/done.tsv
         else printf '%s\n' "$line" >> "$keep"; fi           # failed: retry next minute
       elif [ -n "$line" ]; then printf '%s\n' "$line" >> "$keep"; fi   # not due: keep; empty: drop
-    done < $f
-    rm -f "$msg"; mv "$keep" $f ;;
+    done < $w
+    cat "$keep" >> $f; rm -f "$msg" "$keep" $w ;;   # append, never overwrite: keeps lines added meanwhile
 
   chat)   # the Telegram conversation: a Claude Code session in tmux, plugin on, permissions from chat/settings.json
     tmux has-session -t chat 2>/dev/null && { echo "already running"; exit 0; }

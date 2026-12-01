@@ -24,7 +24,10 @@
       "Read(~/.claude/**/.env)",
       "Read(~/.claude/.credentials.json)",
       "CronCreate",
-      "CronDelete"
+      "CronDelete",
+      "Read(~/.config/nudnik-bot/**)",
+      "Edit(~/.config/**)",
+      "Write(~/.config/**)"
     ],
     "ask": [
       "WebSearch",

@@ -3,6 +3,8 @@
 #   sudo -u nudnik-google /usr/local/bin/nudnik-google-mcp
 # sudo clears the environment, so config is set here, not by the caller.
 set -euo pipefail
+umask 027                              # new files (tokens) are never world-readable
+export HOME=/home/nudnik-google; cd   # own home: nothing lands in akiva's folders
 
 export GOOGLE_CLIENT_SECRET_PATH=/etc/nudnik-google/client_secret.json
 export WORKSPACE_MCP_CREDENTIALS_DIR=/etc/nudnik-google/credentials

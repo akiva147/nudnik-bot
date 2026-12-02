@@ -1,0 +1,6 @@
+# /etc/sudoers.d/nudnik-google (mode 440, root:root). Install with:
+#   sudo visudo -cf google/sudoers.nudnik-google && sudo install -m 440 -o root -g root google/sudoers.nudnik-google /etc/sudoers.d/nudnik-google
+# akiva may start the Google MCP launcher as nudnik-google, with NO arguments (""), and nothing else.
+akiva ALL=(nudnik-google) NOPASSWD: /usr/local/bin/nudnik-google-mcp ""
+# No pseudo-terminal: the MCP talks JSON over plain stdin/stdout pipes.
+Defaults!/usr/local/bin/nudnik-google-mcp !use_pty

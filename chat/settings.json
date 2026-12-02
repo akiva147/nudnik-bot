@@ -14,7 +14,13 @@
       "Write(~/nudnik-bot/reminders/**)",
       "mcp__plugin_telegram_telegram__reply",
       "mcp__plugin_telegram_telegram__react",
-      "mcp__plugin_telegram_telegram__edit_message"
+      "mcp__plugin_telegram_telegram__edit_message",
+      "mcp__google__list_calendars",
+      "mcp__google__get_events",
+      "mcp__google__search_gmail_messages",
+      "mcp__google__get_gmail_message_content",
+      "mcp__google__get_gmail_messages_content_batch",
+      "mcp__google__get_gmail_thread_content"
     ],
     "deny": [
       "Bash",
@@ -27,11 +33,11 @@
       "CronDelete",
       "Read(~/.config/nudnik-bot/**)",
       "Edit(~/.config/**)",
-      "Write(~/.config/**)"
+      "Write(~/.config/**)",
+      "WebFetch"
     ],
     "ask": [
-      "WebSearch",
-      "WebFetch"
+      "WebSearch"
     ]
   }
 }

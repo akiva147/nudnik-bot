@@ -27,7 +27,7 @@ send() {  # send <file>: plain text to TELEGRAM_CHAT_ID, split below Telegram's 
   rm -r "$d"; }
 
 fail() {  # fail <why>: tell the owner, so silence never means "all fine"
-  echo "nudnik: $1." > state/fail; send state/fail || true; exit 1; }
+  echo "nudnik: $1." > state/fail; [ "${NOTIFY:-1}" = 0 ] || send state/fail || true; exit 1; }
 
 mkdir -p tasks schedule briefing state reminders
 
@@ -62,7 +62,7 @@ Today is $d, now $(date +%H:%M) ($TZ_NAME)." || fail "the morning briefing faile
     tmux has-session -t chat 2>/dev/null && { echo "already running"; exit 0; }
     c=1; ls ~/.claude/projects/"$(tr / - <<<"$N/chat")"/*.jsonl >/dev/null 2>&1 || c=   # resume if a chat exists
     tmux new-session -d -s chat -x 200 -y 50 -c "$N/chat" "claude ${c:+--continue} --permission-mode default \
-      --settings $N/chat/settings.json --add-dir $N \
+      --settings $N/chat/settings.json --add-dir $N --mcp-config $N/google/mcp.json \
       --channels plugin:telegram@claude-plugins-official" ;;
 
   send) send "$2" ;;

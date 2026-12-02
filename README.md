@@ -103,3 +103,11 @@ Changing `BRIEFING_TIME` takes effect after `bin/nudnik init`.
 - `tests/due.sh`: due vs future, retry on failure, race with the chat, crash recovery, messy input
 
 Structure inspired by [kolmanv/nudnik](https://github.com/kolmanv/nudnik).
+
+## Privacy
+
+nudnik-bot is a personal assistant that one owner runs on their own machine, for themselves only. When the owner
+connects Google, it gets **read-only** access to Gmail and Calendar, used only to write the owner's own briefings and
+task lists and to answer the owner in their own Telegram chat. Data read from Google stays on the owner's machine and
+in the owner's Claude sessions. It is not sold, shared with anyone else, or used for advertising. The owner can revoke
+access at any time at https://myaccount.google.com/permissions.

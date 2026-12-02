@@ -1,0 +1,14 @@
+#!/bin/bash
+# Launcher for workspace-mcp. Installed root-owned to /usr/local/bin and run ONLY via:
+#   sudo -u nudnik-google /usr/local/bin/nudnik-google-mcp
+# sudo clears the environment, so config is set here, not by the caller.
+set -euo pipefail
+
+export GOOGLE_CLIENT_SECRET_PATH=/etc/nudnik-google/client_secret.json
+export WORKSPACE_MCP_CREDENTIALS_DIR=/etc/nudnik-google/credentials
+export GOOGLE_OAUTH_REDIRECT_URI=http://localhost:8000/oauth2callback
+export OAUTHLIB_INSECURE_TRANSPORT=1   # allows http:// for the localhost callback only
+
+# No "$@": the caller (akiva = Claude) must not be able to add or override flags.
+exec /opt/nudnik-google/venv/bin/workspace-mcp \
+  --single-user --read-only --tools gmail calendar --transport stdio

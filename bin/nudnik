@@ -8,12 +8,15 @@ N=$(cd "$(dirname "$0")/.." && pwd); C=~/.config/nudnik-bot; O=$C/owner.env; cd 
 source $O                                              # OWNER_NAME, BRIEFING_LANG, TZ_NAME, BRIEFING_TIME, TELEGRAM_CHAT_ID
 export TZ=$TZ_NAME
 
-# The only tools a scheduled run gets: files in this folder. No shell, no web.
-TOOLS="Read Write Edit Glob Grep"
+# The only tools a scheduled run gets: files in this folder + Google READ tools. No shell, no web.
+G=mcp__google__
+TOOLS="Read Write Edit Glob Grep ${G}list_calendars ${G}get_events ${G}search_gmail_messages \
+${G}get_gmail_message_content ${G}get_gmail_messages_content_batch ${G}get_gmail_thread_content"
 
 run() {   # run <prompt>: one non-interactive Claude run; on failure the error goes to the log
   local o; o=$(claude -p "$1" --allowedTools "$TOOLS" --disallowedTools "Bash WebFetch WebSearch Task" \
-    --strict-mcp-config --output-format json 2>&1) || { echo "claude failed: ${o:0:400}" >&2; return 1; }; }
+    --mcp-config "$N/google/mcp.json" --strict-mcp-config --output-format json 2>&1) \
+    || { echo "claude failed: ${o:0:400}" >&2; return 1; }; }
 
 send() {  # send <file>: plain text to TELEGRAM_CHAT_ID, split below Telegram's 4096-character limit
   local t d p; t=$(sed -n "s/^TELEGRAM_BOT_TOKEN=//p" $C/telegram.env); [ -n "$t" ] && [ -n "$TELEGRAM_CHAT_ID" ] \
